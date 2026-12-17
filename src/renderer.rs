@@ -32,7 +32,11 @@ impl Renderer {
         _maximized: bool,
     ) -> Result<Self> {
         let size = window.inner_size();
-        let instance = wgpu::Instance::default();
+        // The GL backend needs the display handle on Wayland, and WGPU_* overrides
+        // help users whose drivers wgpu hides by default.
+        let instance = wgpu::Instance::new(
+            wgpu::InstanceDescriptor::new_with_display_handle_from_env(Box::new(window.clone())),
+        );
         let surface = instance
             .create_surface(window.clone())
             .context("failed to create drawing surface")?;
