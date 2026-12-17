@@ -678,6 +678,9 @@ impl ApplicationHandler<AppEvent> for App {
             WindowEvent::DroppedFile(path) => self.open(path),
             WindowEvent::RedrawRequested => {
                 let input = renderer.take_input();
+                // The compositor can draw decorations despite with_decorations(false).
+                self.desktop
+                    .set_system_decorations(renderer.window().is_decorated());
                 let mut open_requested = false;
                 let mut quit = false;
                 let mut submit_password = false;

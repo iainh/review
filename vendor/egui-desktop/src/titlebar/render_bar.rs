@@ -356,56 +356,63 @@ impl TitleBar {
                     ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
                         ui.spacing_mut().item_spacing = Vec2::ZERO;
 
-                        let close_response = self
-                            .render_window_control_button_with_drawn_icon(
-                                ui,
-                                WindowControlIcon::Close,
-                                self.close_hover_color,
-                                self.close_icon_color,
-                                16.0,
-                            )
-                            .on_hover_text("Close");
+                        if self.show_close_button {
+                            let close_response = self
+                                .render_window_control_button_with_drawn_icon(
+                                    ui,
+                                    WindowControlIcon::Close,
+                                    self.close_hover_color,
+                                    self.close_icon_color,
+                                    16.0,
+                                )
+                                .on_hover_text("Close");
 
-                        if close_response.clicked() {
-                            ctx.send_viewport_cmd(ViewportCommand::Close);
+                            if close_response.clicked() {
+                                ctx.send_viewport_cmd(ViewportCommand::Close);
+                            }
                         }
 
-                        let is_maximized = ctx.input(|i| i.viewport().maximized.unwrap_or(false));
+                        if self.show_maximize_button {
+                            let is_maximized =
+                                ctx.input(|i| i.viewport().maximized.unwrap_or(false));
 
-                        let maximize_response = self
-                            .render_window_control_button_with_drawn_icon(
-                                ui,
-                                if is_maximized {
-                                    WindowControlIcon::Restore
-                                } else {
-                                    WindowControlIcon::Maximize
-                                },
-                                self.hover_color,
-                                if is_maximized {
-                                    self.restore_icon_color
-                                } else {
-                                    self.maximize_icon_color
-                                },
-                                14.0,
-                            )
-                            .on_hover_text(if is_maximized { "Restore" } else { "Maximize" });
+                            let maximize_response = self
+                                .render_window_control_button_with_drawn_icon(
+                                    ui,
+                                    if is_maximized {
+                                        WindowControlIcon::Restore
+                                    } else {
+                                        WindowControlIcon::Maximize
+                                    },
+                                    self.hover_color,
+                                    if is_maximized {
+                                        self.restore_icon_color
+                                    } else {
+                                        self.maximize_icon_color
+                                    },
+                                    14.0,
+                                )
+                                .on_hover_text(if is_maximized { "Restore" } else { "Maximize" });
 
-                        if maximize_response.clicked() {
-                            ctx.send_viewport_cmd(ViewportCommand::Maximized(!is_maximized));
+                            if maximize_response.clicked() {
+                                ctx.send_viewport_cmd(ViewportCommand::Maximized(!is_maximized));
+                            }
                         }
 
-                        let minimize_response = self
-                            .render_window_control_button_with_drawn_icon(
-                                ui,
-                                WindowControlIcon::Minimize,
-                                self.hover_color,
-                                self.minimize_icon_color,
-                                14.0,
-                            )
-                            .on_hover_text("Minimize");
+                        if self.show_minimize_button {
+                            let minimize_response = self
+                                .render_window_control_button_with_drawn_icon(
+                                    ui,
+                                    WindowControlIcon::Minimize,
+                                    self.hover_color,
+                                    self.minimize_icon_color,
+                                    14.0,
+                                )
+                                .on_hover_text("Minimize");
 
-                        if minimize_response.clicked() {
-                            ctx.send_viewport_cmd(ViewportCommand::Minimized(true));
+                            if minimize_response.clicked() {
+                                ctx.send_viewport_cmd(ViewportCommand::Minimized(true));
+                            }
                         }
 
                         self.render_custom_icons(ui);

@@ -241,6 +241,16 @@ impl Desktop {
         self.bar.menu_items_with_submenus[2].subitems = bookmarks;
     }
 
+    /// Hide the drawn title and window buttons while the system draws its own,
+    /// such as with Wayland server-side decorations.
+    pub fn set_system_decorations(&mut self, decorated: bool) {
+        self.bar.show_close_button = !decorated;
+        self.bar.show_maximize_button = !decorated;
+        self.bar.show_minimize_button = !decorated;
+        self.bar.show_title_on_linux = !decorated;
+        self.bar.show_title_on_windows = !decorated;
+    }
+
     fn owns_input(&self) -> bool {
         self.bar.keyboard_navigation_active
             || self.bar.hamburger_menu_open
